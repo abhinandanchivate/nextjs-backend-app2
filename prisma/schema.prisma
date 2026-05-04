@@ -10,7 +10,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
- 
 }
 
 enum UserRole {
@@ -21,12 +20,13 @@ enum UserRole {
   GOVERNANCE
   ADMIN
 }
-enum UserStatus{
+
+enum UserStatus {
   ACTIVE
   INACTIVE
 }
 
- model User {
+model User {
   id           String     @id @default(uuid())
   name         String
   email        String     @unique
@@ -34,6 +34,6 @@ enum UserStatus{
   role         UserRole
   status       UserStatus @default(ACTIVE)
 
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
